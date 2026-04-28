@@ -1,0 +1,78 @@
+// Assessment V2
+function doGet() {
+  return ContentService.createTextOutput("OK");
+}
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  var questions = JSON.parse(data.questions);
+  var score = 0;
+
+  // ✅ Calculate score
+  for (var i = 0; i < questions.length; i++) {
+    var correct = questions[i].answer;
+    var user = (data["q" + (i + 1)] || "").toString().trim();
+
+  function doOptions(e) {
+  return ContentService
+    .createTextOutput("")
+    .setMimeType(ContentService.MimeType.TEXT)
+    .setHeader("Access-Control-Allow-Origin", "*")
+    .setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+    .setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
+
+
+  
+function normalizeAnswer(ans) {
+  return ans.split(",").map(a => a.trim()).sort().join(",");
+}
+
+if (questions[i].type === "multi") {
+  var correctNorm = normalizeAnswer(correct);
+  var userNorm = normalizeAnswer(user);
+
+  if (correctNorm === userNorm) {
+    score++;
+  }
+} else {
+  if (user === correct) {
+    score++;
+  }
+}
+  }
+
+  // ✅ Result grading
+  var result = "";
+  if (score >= 45) result = "Expert";
+  else if (score >= 35) result = "Proficient";
+  else if (score >= 25) result = "Competent";
+  else result = "Needs Improvement";
+
+  // ✅ Save to sheet
+  var row = [];
+  row.push(data.name);
+
+  for (var i = 1; i <= questions.length; i++) {
+    row.push(data["q" + i] || "");
+  }
+
+  row.push(new Date());
+  row.push(score);
+  row.push(result);
+
+  sheet.appendRow(row);
+
+return ContentService
+  .createTextOutput(JSON.stringify({
+    status: "success",
+    score: score,
+    result: result
+  }))
+  .setMimeType(ContentService.MimeType.JSON)
+  .setHeader("Access-Control-Allow-Origin", "*")
+  .setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+  .setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+}
